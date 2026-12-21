@@ -28,7 +28,9 @@ export class CharacterDetailComponent {
       next: (c) => {
         this.character.set(c);
         this.loading.set(false);
-        this.service.getPlanetName(c.homeworldUrl).subscribe((n) => this.planet.set(n));
+        this.service.getPlanetName(c.homeworldUrl).subscribe((n) =>
+          this.planet.set(n === 'Desconocido' ? 'No disponible sin conexión' : n)
+        );
       },
       error: () => {
         this.error.set('No se encontró este personaje o no hay conexión.');
