@@ -40,7 +40,7 @@ Pruebas ejecutadas: 10. Superadas: 10. Fallidas: 0.
 
 | Recurso | Qué se guarda en caché y por qué |
 |---|---|
-| Archivos de la aplicación | Se descargan todos al instalar el service worker (prefetch): HTML, CSS, JS, el manifest y el favicon. Así la aplicación puede arrancar aunque no haya red. Las tipografías de Google Fonts se guardan en un grupo aparte (lazy) la primera vez que se cargan con conexión, para que el texto mantenga su aspecto sin red. |
+| Archivos de la aplicación | Se descargan todos al instalar el service worker (prefetch): HTML, CSS, JS, el manifest y el favicon. Así la aplicación puede arrancar aunque no haya red. Los dos HTML (index.html e index.csr.html) se guardan sin comprobar su huella, porque Netlify les añade un comentario al publicarlos y la comprobación fallaba. Las tipografías de Google Fonts se guardan en un grupo aparte (lazy) la primera vez que se cargan con conexión, para que el texto mantenga su aspecto sin red. |
 | Fichero notas_pec4.csv | Se guarda la primera vez que se abre Resultados o Estadísticas con conexión (lazy) y se actualiza cuando sale una versión nueva de la aplicación. Así las notas se siguen viendo sin red. |
 | Respuestas de la API | Estrategia freshness: primero se intenta la red para tener datos actuales, y si falla o tarda más de 5 segundos se usa la última respuesta guardada. Se guardan como máximo 50 respuestas durante 1 día. |
 
@@ -48,4 +48,4 @@ Pruebas ejecutadas: 10. Superadas: 10. Fallidas: 0.
 
 1. Con conexión, abro la URL publicada, espero a que cargue el catálogo, entro en la ficha de Luke Skywalker y pulso Mostrar detalles. Después visito Resultados y Estadísticas, y recargo la página una vez para que el service worker ya controle la aplicación.
 2. Sin conexión (modo Offline en la pestaña Network de las herramientas del navegador), recargo la página y repito el mismo recorrido: catálogo, ficha de Luke Skywalker, Resultados y Estadísticas.
-3. [PENDIENTE: escribir aquí qué datos se pudieron consultar sin red y si hubo alguna limitación]
+3. Sin conexión se pudieron consultar el catálogo, la ficha de Luke Skywalker con todos sus detalles, la tabla de Resultados y los dos gráficos de Estadísticas. La limitación es que los datos de la API solo están disponibles si se visitaron antes con conexión. En la consola sale un error 504 de un planeta (planets/8) que no estaba en caché, y no afecta al funcionamiento.
