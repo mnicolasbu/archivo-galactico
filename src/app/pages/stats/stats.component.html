@@ -1,0 +1,42 @@
+<section class="stats">
+  <header class="title">
+    <span class="eyebrow">Informe del Consejo</span>
+    <h1>Estadísticas del taller</h1>
+  </header>
+
+  @if (loading()) {
+    <div class="state"><div class="spinner"></div></div>
+  } @else if (error()) {
+    <p class="state error">No se han podido cargar las notas.</p>
+  } @else {
+    <div class="summary">
+      <div class="kpi blue"><span>Estudiantes</span><strong>{{ summary().total }}</strong></div>
+      <div class="kpi green"><span>Aprobados</span><strong>{{ summary().passed }}</strong></div>
+      <div class="kpi red"><span>Suspensos</span><strong>{{ summary().failed }}</strong></div>
+      <div class="kpi gold">
+        <span>Nota media</span>
+        @if (summary().average !== null) {
+          <strong>{{ summary().average | number: '1.2-2' }}</strong>
+        } @else {
+          <strong class="na">No hay media disponible</strong>
+        }
+      </div>
+    </div>
+
+    <div class="block">
+      @defer (on viewport) {
+        <app-group-chart [counts]="counts()" />
+      } @placeholder {
+        <div class="placeholder">Gráfico de grupos: baja para cargarlo</div>
+      }
+    </div>
+
+    <div class="block">
+      @defer (on viewport) {
+        <app-pass-chart [passed]="summary().passed" [failed]="summary().failed" />
+      } @placeholder {
+        <div class="placeholder">Gráfico de aprobados y suspensos: baja para cargarlo</div>
+      }
+    </div>
+  }
+</section>

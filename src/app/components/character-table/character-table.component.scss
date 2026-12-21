@@ -1,0 +1,35 @@
+:host { display: block; }
+
+.wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.table {
+  width: 100%;
+  --mat-table-background-color: var(--card);
+  --mat-table-header-headline-color: var(--gold);
+  --mat-table-row-item-label-text-color: var(--text);
+  --mat-table-row-item-outline-color: rgba(255, 213, 79, 0.15);
+}
+
+th.mat-mdc-header-cell {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.8rem;
+  letter-spacing: 1px;
+}
+
+tr.mat-mdc-row {
+  cursor: pointer;
+  transition: background 0.2s;
+
+  &:hover,
+  &:focus-visible {
+    background: #1b2547;
+    outline: none;
+
+    td { color: var(--gold); }
+    td:first-child { box-shadow: inset 4px 0 0 var(--green); }
+  }
+}

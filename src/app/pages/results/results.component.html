@@ -1,0 +1,36 @@
+<section class="results">
+  <header class="title">
+    <span class="eyebrow">Registro de la Academia</span>
+    <h1>Resultados del taller</h1>
+  </header>
+
+  @if (loading()) {
+    <div class="state"><div class="spinner"></div></div>
+  } @else if (error()) {
+    <p class="state error">No se han podido cargar las notas.</p>
+  } @else {
+    <div class="table">
+      <div class="row header">
+        <span><em class="full">ID_Alumno</em><em class="short">ID</em></span>
+        <span>Grupo</span>
+        <span><em class="full">Nota_Final</em><em class="short">Nota</em></span>
+        <span><em class="full">Faltas_Asistencia</em><em class="short">Faltas</em></span>
+        <span><em class="full">Resultado</em><em class="short">Estado</em></span>
+      </div>
+
+      <cdk-virtual-scroll-viewport [itemSize]="rowHeight" class="viewport">
+        <div class="row" *cdkVirtualFor="let g of grades(); trackBy: trackById">
+          <span>{{ g.id }}</span>
+          <span><b class="group">{{ g.group }}</b></span>
+          <span>{{ g.finalGrade | number: '1.2-2' }}</span>
+          <span>{{ g.absences }}</span>
+          <span>
+            <b class="badge" [class.pass]="g.finalGrade >= 5" [class.fail]="g.finalGrade < 5">
+              {{ g.finalGrade | result }}
+            </b>
+          </span>
+        </div>
+      </cdk-virtual-scroll-viewport>
+    </div>
+  }
+</section>

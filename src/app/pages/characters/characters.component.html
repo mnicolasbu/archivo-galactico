@@ -1,0 +1,48 @@
+<div class="head">
+  <h1>Catálogo de personajes</h1>
+
+  @if (!loading() && !error()) {
+    <button mat-flat-button class="btn-jedi" type="button" (click)="toggleView()">
+      <mat-icon>{{ view() === 'cards' ? 'table_rows' : 'grid_view' }}</mat-icon>
+      {{ view() === 'cards' ? 'Ver como tabla' : 'Ver como tarjetas' }}
+    </button>
+  }
+</div>
+
+<input
+  class="search"
+  type="search"
+  placeholder="Buscar personaje..."
+  (input)="onSearch($event)"
+/>
+
+@if (loading()) {
+  <div class="loading">
+    <mat-progress-spinner mode="indeterminate" [diameter]="48" />
+    <p class="msg">Cargando archivos galácticos...</p>
+  </div>
+} @else if (error()) {
+  <p class="msg error">{{ error() }}</p>
+} @else {
+  <p class="msg">
+    {{ filtered().length }} {{ filtered().length === 1 ? 'personaje' : 'personajes' }}
+  </p>
+
+  @if (view() === 'cards') {
+    <div class="grid" @fadeIn>
+      @for (c of filtered(); track c.id) {
+        <app-character-card [character]="c" (selected)="openDetail($event)" />
+      } @empty {
+        <p class="msg">La lista está vacía o no hay resultados para tu búsqueda.</p>
+      }
+    </div>
+  } @else {
+    <div @fadeIn>
+      @if (filtered().length) {
+        <app-character-table [characters]="filtered()" (selected)="openDetail($event)" />
+      } @else {
+        <p class="msg">La lista está vacía o no hay resultados para tu búsqueda.</p>
+      }
+    </div>
+  }
+}

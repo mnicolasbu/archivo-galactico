@@ -1,0 +1,114 @@
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.2rem;
+
+  @media (max-width: 600px) {
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.8rem;
+  }
+}
+
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.2rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+
+  a { color: var(--blue); text-decoration: none; &:hover { color: var(--gold); } }
+  strong { color: var(--gold); }
+
+  .topbar & {
+    margin-bottom: 0;
+
+    @media (max-width: 600px) {
+      justify-content: center;
+    }
+  }
+}
+
+.msg { color: var(--muted); }
+.error { color: #ff6b6b; }
+
+.detail {
+  text-align: center;
+  padding: 2rem 1rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 0 25px rgba(30, 136, 229, 0.15);
+}
+
+.avatar {
+  width: 90px;
+  height: 90px;
+  margin: 0 auto 0.5rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 3px solid var(--gold);
+  font-family: 'Orbitron', sans-serif;
+  font-size: 2.4rem;
+  color: var(--gold);
+  box-shadow: 0 0 18px rgba(255, 213, 79, 0.4);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.8rem;
+  margin: 1rem 0;
+}
+
+.panel {
+  --mat-expansion-container-background-color: transparent;
+  --mat-expansion-container-text-color: var(--text);
+  box-shadow: none;
+  background: transparent;
+}
+
+.data {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 0.8rem;
+  margin: 1rem 0 0;
+  text-align: left;
+
+  div {
+    padding: 0.7rem 1rem;
+    background: var(--bg);
+    border-left: 3px solid var(--green);
+    border-radius: 6px;
+  }
+
+  dt { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; }
+  dd { margin: 0.2rem 0 0; font-weight: 600; }
+}
+
+a.back.mat-mdc-unelevated-button {
+  background-color: #f5e5b6;
+  color: #5c4300;
+  font-weight: 700;
+  border: 2px solid var(--gold);
+  letter-spacing: 0.3px;
+
+  mat-icon { color: #5c4300; }
+
+  &:hover {
+    background-color: var(--gold);
+    color: #0b1020;
+
+    mat-icon { color: #0b1020; }
+  }
+
+  &:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 3px;
+  }
+}

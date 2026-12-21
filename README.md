@@ -1,59 +1,51 @@
-# ArchivoGalactico
+# PEC4. Archivo Galáctico
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.2.27.
+## Aplicación publicada
 
-## Development server
+- **URL de la PWA** - [PENDIENTE: poner aquí la URL de Netlify]
+- **Tema del taller** - Consulta de personajes de Star Wars. Hay un catálogo que se puede ver en tarjetas o en tabla, una ficha de cada personaje con sus detalles, una página de resultados y otra de estadísticas con las notas del taller.
+- **API pública** - SWAPI (https://www.swapi.tech/api/people)
 
-To start a local development server, run:
+## Entorno
 
-```bash
-ng serve
+- **Node.js** - v24.21.0
+- **Angular** - 19.2.25 (Angular CLI 19.2.27, Angular Material y CDK 19.2.19)
+
+## Cómo ejecutar el proyecto
+
+| Paso | Comando |
+|---|---|
+| Instalar las dependencias | `npm install` |
+| Arrancar la aplicación en local | `ng serve` |
+| Compilar para producción | `ng build` |
+| Ejecutar las pruebas con cobertura | `ng test --no-watch --code-coverage --browsers=ChromeHeadless` |
+
+## Resultado de las pruebas
+
+```text
+Chrome Headless 158.0.0.0 (Windows 10): Executed 10 of 10 SUCCESS (0.003 secs / 0.175 secs)
+TOTAL: 10 SUCCESS
+
+=============================== Coverage summary ===============================
+Statements   : 65.71% ( 69/105 )
+Branches     : 47.22% ( 17/36 )
+Functions    : 55.81% ( 24/43 )
+Lines        : 68.13% ( 62/91 )
+================================================================================
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Pruebas ejecutadas: 10. Superadas: 10. Fallidas: 0.
 
-## Code scaffolding
+## Funcionamiento sin conexión
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+| Recurso | Qué se guarda en caché y por qué |
+|---|---|
+| Archivos de la aplicación | Se descargan todos al instalar el service worker (prefetch): HTML, CSS, JS, el manifest y el favicon. Así la aplicación puede arrancar aunque no haya red. Las tipografías de Google Fonts se guardan en un grupo aparte (lazy) la primera vez que se cargan con conexión, para que el texto mantenga su aspecto sin red. |
+| Fichero notas_pec4.csv | Se guarda la primera vez que se abre Resultados o Estadísticas con conexión (lazy) y se actualiza cuando sale una versión nueva de la aplicación. Así las notas se siguen viendo sin red. |
+| Respuestas de la API | Estrategia freshness: primero se intenta la red para tener datos actuales, y si falla o tarda más de 5 segundos se usa la última respuesta guardada. Se guardan como máximo 50 respuestas durante 1 día. |
 
-```bash
-ng generate component component-name
-```
+**Ficha utilizada para la prueba** - Luke Skywalker (ID 1)
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+1. Con conexión, abro la URL publicada, espero a que cargue el catálogo, entro en la ficha de Luke Skywalker y pulso Mostrar detalles. Después visito Resultados y Estadísticas, y recargo la página una vez para que el service worker ya controle la aplicación.
+2. Sin conexión (modo Offline en la pestaña Network de las herramientas del navegador), recargo la página y repito el mismo recorrido: catálogo, ficha de Luke Skywalker, Resultados y Estadísticas.
+3. [PENDIENTE: escribir aquí qué datos se pudieron consultar sin red y si hubo alguna limitación]

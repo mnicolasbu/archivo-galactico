@@ -1,0 +1,68 @@
+@if (loading()) {
+  <nav class="breadcrumb" aria-label="Migas de pan">
+    <a routerLink="/">Catálogo</a>
+    <span>›</span>
+    <strong>...</strong>
+  </nav>
+  <p class="msg">Cargando archivos galácticos...</p>
+} @else if (error()) {
+  <div class="topbar">
+    <nav class="breadcrumb" aria-label="Migas de pan">
+      <a routerLink="/">Catálogo</a>
+    </nav>
+    <a mat-flat-button class="back" routerLink="/">
+      <mat-icon>arrow_back</mat-icon>
+      Volver al catálogo
+    </a>
+  </div>
+  <p class="msg error">{{ error() }}</p>
+} @else {
+  @if (character(); as c) {
+    <div class="topbar">
+      <nav class="breadcrumb" aria-label="Migas de pan">
+        <a routerLink="/">Catálogo</a>
+        <span>›</span>
+        <strong>{{ c.name }}</strong>
+      </nav>
+
+      <a mat-flat-button class="back" routerLink="/">
+        <mat-icon>arrow_back</mat-icon>
+        Volver al catálogo
+      </a>
+    </div>
+
+    <section class="detail">
+      <div class="avatar">{{ c.name.charAt(0) }}</div>
+      <h1>{{ c.name }}</h1>
+
+      <div class="actions">
+        <button
+          mat-flat-button
+          class="btn-jedi"
+          type="button"
+          [attr.aria-expanded]="showDetails()"
+          (click)="toggleDetails()"
+        >
+          <mat-icon>{{ showDetails() ? 'expand_less' : 'expand_more' }}</mat-icon>
+          {{ showDetails() ? 'Ocultar detalles' : 'Mostrar detalles' }}
+        </button>
+      </div>
+
+      <mat-expansion-panel hideToggle class="panel" [expanded]="showDetails()">
+        <dl class="data">
+          <div><dt>Planeta natal</dt><dd>{{ planet() }}</dd></div>
+          <div><dt>Nacimiento</dt><dd>{{ c.birthYear }}</dd></div>
+          <div><dt>Género</dt><dd>{{ c.gender }}</dd></div>
+          <div><dt>Altura</dt><dd>{{ c.height }}</dd></div>
+          <div><dt>Masa</dt><dd>{{ c.mass }}</dd></div>
+          <div><dt>Pelo</dt><dd>{{ c.hairColor }}</dd></div>
+          <div><dt>Piel</dt><dd>{{ c.skinColor }}</dd></div>
+          <div><dt>Ojos</dt><dd>{{ c.eyeColor }}</dd></div>
+          <div><dt>Películas</dt><dd>{{ c.films }}</dd></div>
+          <div><dt>Naves</dt><dd>{{ c.starships }}</dd></div>
+          <div><dt>Vehículos</dt><dd>{{ c.vehicles }}</dd></div>
+        </dl>
+      </mat-expansion-panel>
+    </section>
+  }
+}

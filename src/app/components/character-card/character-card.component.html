@@ -1,0 +1,20 @@
+<mat-card
+  appearance="outlined"
+  class="card"
+  tabindex="0"
+  role="button"
+  (click)="select()"
+  (keydown.enter)="select()"
+>
+  <div class="body">
+    <div class="avatar">{{ character().name.charAt(0) }}</div>
+    <div class="info">
+      <h3>{{ character().name }}</h3>
+      <p>Nacimiento: {{ character().birthYear }}</p>
+      <div class="chips">
+        <span>{{ character().films }} {{ character().films === 1 ? 'película' : 'películas' }}</span>
+        <span>{{ character().starships }} {{ character().starships === 1 ? 'nave' : 'naves' }}</span>
+      </div>
+    </div>
+  </div>
+</mat-card>
