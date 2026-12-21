@@ -2,7 +2,7 @@
 
 ## Aplicación publicada
 
-- **URL de la PWA** - [PENDIENTE: poner aquí la URL de Netlify]
+- **URL de la PWA** - https://archivo-galactico.netlify.app/
 - **Tema del taller** - Consulta de personajes de Star Wars. Hay un catálogo que se puede ver en tarjetas o en tabla, una ficha de cada personaje con sus detalles, una página de resultados y otra de estadísticas con las notas del taller.
 - **API pública** - SWAPI (https://www.swapi.tech/api/people)
 
